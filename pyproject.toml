@@ -1,0 +1,17 @@
+[project]
+name = "gcgen"
+version = "0.1.0"
+description = "Generate Conventional Commit messages from staged Git changes using Groq"
+requires-python = ">=3.11"
+dependencies = ["groq>=0.11,<1", "python-dotenv>=1,<2", "keyring>=25,<26"]
+
+[project.scripts]
+gcgen = "gcgen.cli:main"
+cogen = "gcgen.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
